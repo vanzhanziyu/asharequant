@@ -20,3 +20,4 @@ frontend/tsconfig.tsbuildinfo
 # OS/editor files
 .DS_Store
 .idea/
+miniprogram/project.private.config.json

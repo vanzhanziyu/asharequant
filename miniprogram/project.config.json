@@ -1,0 +1,8 @@
+{
+  "description": "A 股市场监控终端 · 微信小程序",
+  "miniprogramRoot": "./",
+  "projectname": "asharequant-mini",
+  "appid": "touristappid",
+  "setting": {"urlCheck": false, "es6": true, "enhance": true, "postcss": true, "minified": true},
+  "compileType": "miniprogram"
+}

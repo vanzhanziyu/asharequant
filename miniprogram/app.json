@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/dashboard/index"],
+  "window": {
+    "navigationBarTitleText": "A 股市场监控",
+    "navigationBarBackgroundColor": "#0b1220",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#080e19",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,1 @@
+page{background:#080e19;color:#e9f1fb;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:28rpx}button{font-size:26rpx}button::after{border:0}.up{color:#fb7185}.down{color:#34d399}.muted{color:#91a2bc}.empty{padding:56rpx 24rpx;color:#91a2bc;text-align:center}

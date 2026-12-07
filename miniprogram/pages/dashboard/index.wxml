@@ -1,0 +1,32 @@
+<view class="screen">
+  <view class="hero">
+    <view class="eyebrow">ASHARE · LIVE MONITOR</view>
+    <view class="hero-line"><view><view class="hero-title">{{title}}</view><view class="hero-date">{{date || '等待数据'}} · 自动刷新</view></view><button class="refresh" bindtap="refresh" aria-label="刷新数据">↻</button></view>
+    <view class="hero-caption">{{caption}}</view>
+  </view>
+
+  <scroll-view class="chips" scroll-x="true" enable-flex="true" show-scrollbar="false">
+    <view wx:for="{{options}}" wx:key="key" class="chip {{sub === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="selectSub">{{item.label}}</view>
+  </scroll-view>
+
+  <view wx:if="{{tab === 'factor'}}" class="switcher"><view class="switch {{factorView === 'pool' ? 'active' : ''}}" data-view="pool" bindtap="switchFactorView">股票池</view><view class="switch {{factorView === 'performance' ? 'active' : ''}}" data-view="performance" bindtap="switchFactorView">收益走势</view></view>
+
+  <view wx:if="{{error}}" class="error">{{error}}<text class="retry" bindtap="refresh">重试</text></view>
+  <view wx:if="{{loading && !cards.length}}" class="empty">正在读取最新数据…</view>
+
+  <view wx:if="{{cards.length}}" class="card-grid">
+    <view wx:for="{{cards}}" wx:key="label" class="metric"><view class="metric-label">{{item.label}}</view><view class="metric-value {{item.tone}}">{{item.value}}<text class="metric-unit"> {{item.unit}}</text></view><view class="metric-detail">{{item.detail || ' '}}</view></view>
+  </view>
+
+  <view wx:if="{{chart && chart.points.length}}" class="panel chart-panel"><view class="panel-heading"><text>{{chart.title}}</text><text class="panel-sub">{{chart.kind === 'candle' ? 'K 线' : '趋势'}}</text></view><canvas canvas-id="trend" class="chart" style="width:{{chartWidth}}px;height:220px"></canvas><view wx:if="{{tab === 'etf' && sub === 'secondary'}}" class="chart-note">新浪历史与东方财富今日快照口径不同，不能直接拼接。</view></view>
+
+  <view wx:if="{{industries.length}}" class="panel industry-panel"><view class="panel-heading"><text>行业热度</text><text class="panel-sub">点击筛选</text></view><view class="industry-wrap"><view wx:for="{{industries}}" wx:key="industry" class="industry {{selectedIndustry === item.industry ? 'active' : ''}}" data-name="{{item.industry}}" bindtap="selectIndustry">{{item.industry}} <text>{{item.count}}</text></view></view></view>
+  <view wx:if="{{rows.length}}" class="panel list-panel"><view class="panel-heading"><text>{{tab === 'market' ? '股票池' : tab === 'factor' ? '因子股票池' : 'ETF 明细'}}</text><text class="panel-sub">{{rows.length}} 条</text></view>
+    <view wx:for="{{rows}}" wx:key="index" class="list-row" data-code="{{item.code}}" bindtap="openDetail"><view class="list-main"><view class="list-title">{{item.title}}</view><view class="list-sub">{{item.sub}}</view><view class="list-extra">{{item.extra}}</view></view><view class="list-right"><text class="{{item.tone}}">{{item.value}}</text><text wx:if="{{tab === 'etf' && sub === 'secondary'}}" class="chevron">查看曲线 ›</text></view></view>
+  </view>
+  <view wx:if="{{!loading && !error && !rows.length && (!chart || !chart.points.length)}}" class="empty">当前分类暂无可展示数据</view>
+</view>
+
+<view class="bottom-nav"><view wx:for="{{nav}}" wx:key="key" class="nav-item {{tab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="selectTab"><view class="nav-dot"></view><text>{{item.label}}</text></view></view>
+
+<view wx:if="{{detailOpen}}" class="overlay" bindtap="closeDetail"><view class="sheet" catchtap="stopTap"><view class="sheet-handle"></view><view class="sheet-head"><view><view class="sheet-title">{{detailTitle}}</view><view class="muted">当日主力净额 · 东方财富 · 亿元</view></view><text class="sheet-close" bindtap="closeDetail">×</text></view><view wx:if="{{detailChart && detailChart.points.length}}"><canvas canvas-id="detailTrend" class="chart" style="width:{{chartWidth}}px;height:220px"></canvas><view class="chart-note">每次成功采集留一个点；显示当日累计净额，不是单个 5 分钟成交额。</view></view><view wx:else class="empty">正在读取日内曲线…</view></view></view>
